@@ -1,0 +1,66 @@
+{
+ "answerable": [
+  [
+   "How does boiling make water safe to drink?",
+   "water_purification.txt"
+  ],
+  [
+   "How long should I boil water at high altitude?",
+   "water_purification.txt"
+  ],
+  [
+   "What is SODIS?",
+   "water_purification.txt"
+  ],
+  [
+   "Why are legumes used in crop rotation?",
+   "crop_rotation.txt"
+  ],
+  [
+   "What crop usually follows a legume?",
+   "crop_rotation.txt"
+  ],
+  [
+   "What temperature range do most vaccines need?",
+   "vaccine_cold_chain.txt"
+  ],
+  [
+   "What are vaccine vial monitors?",
+   "vaccine_cold_chain.txt"
+  ],
+  [
+   "How did M-Pesa start?",
+   "mobile_money.txt"
+  ],
+  [
+   "What is a SIM swap attack?",
+   "mobile_money.txt"
+  ],
+  [
+   "Why do solar pumps use water tanks instead of batteries?",
+   "solar_irrigation.txt"
+  ],
+  [
+   "What is the risk of over-extraction of groundwater?",
+   "solar_irrigation.txt"
+  ],
+  [
+   "What is capacity factor?",
+   "renewable_energy.txt"
+  ],
+  [
+   "What is the main challenge of solar and wind power?",
+   "renewable_energy.txt"
+  ],
+  [
+   "How can rural homes far from the grid get electricity?",
+   "renewable_energy.txt"
+  ]
+ ],
+ "unanswerable": [
+  "Who won the football world cup?",
+  "What is the price of bitcoin today?",
+  "How do I train a neural network?",
+  "What is the capital of France?"
+ ]
+}

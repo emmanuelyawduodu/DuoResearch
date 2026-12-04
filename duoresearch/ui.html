@@ -1,0 +1,55 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DuoResearch</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%23080c1a' stroke='%235eead4' stroke-width='4'/%3E%3Cpath d='M18 42 32 22 46 42Z' fill='none' stroke='%23818cf8' stroke-width='3'/%3E%3Ccircle cx='18' cy='42' r='4.2' fill='%235eead4'/%3E%3Ccircle cx='32' cy='22' r='4.2' fill='%235eead4'/%3E%3Ccircle cx='46' cy='42' r='4.2' fill='%235eead4'/%3E%3C/svg%3E">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("duo-theme")||"dark"}catch(e){}</script>
+<style>
+[data-theme=dark]{--bg:#05070f;--card:#0d1426e6;--line:#1c2845;--tx:#e9eefc;--mut:#8b98b8;--a:#5eead4;--b:#818cf8}
+[data-theme=light]{--bg:#f3f6fc;--card:#ffffffe6;--line:#d9e1f0;--tx:#0e1730;--mut:#5d6b8c;--a:#0d9488;--b:#4f46e5}
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 Inter,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;display:flex;flex-direction:column}
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none}header,main,footer{position:relative;z-index:1}
+header{display:flex;align-items:center;gap:12px;padding:12px 24px;border-bottom:1px solid var(--line);background:var(--card);backdrop-filter:blur(10px)}
+.logo{width:38px;height:38px;filter:drop-shadow(0 0 8px #5eead455);animation:pulse 4s ease-in-out infinite}@keyframes pulse{50%{filter:drop-shadow(0 0 14px #818cf8aa)}}
+b.n span{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+small{color:var(--mut)}.sp{flex:1}button,.btn{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:10px;padding:8px 14px;font:inherit}
+.go{background:linear-gradient(135deg,var(--a),var(--b));color:#fff;border:0;font-weight:700}
+main{flex:1;max-width:1000px;width:100%;margin:0 auto;padding:20px 24px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;backdrop-filter:blur(8px)}
+.row{display:flex;gap:10px}input[type=text]{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--tx);font:inherit}
+h3{margin:0 0 8px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.chip{display:inline-block;margin:0 6px 6px 0;padding:5px 11px;border-radius:99px;font-size:12.5px;border:1px solid var(--line);color:var(--mut);cursor:pointer}.chip:hover{color:var(--a);border-color:var(--a)}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto;margin:6px 0;font-size:13px;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;font-size:13.5px}th,td{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left}th{color:var(--mut)}
+.src{border-left:3px solid var(--b);padding:6px 12px;margin:8px 0;color:var(--mut);font-size:13.5px}.err{color:#f87171}
+footer{border-top:1px solid var(--line);padding:9px;background:var(--card);overflow:hidden;white-space:nowrap;color:var(--mut);font-size:12.5px}
+.tick{display:inline-block;padding-left:100%;animation:tick 34s linear infinite}footer:hover .tick{animation-play-state:paused}.tick b{color:var(--a)}.tick i{font-style:normal;margin:0 16px;color:var(--b)}@keyframes tick{to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.tick{padding-left:0}footer{white-space:normal;text-align:center}}
+</style></head><body><canvas id="bg" aria-hidden="true"></canvas>
+<header><svg class="logo" viewBox="0 0 64 64" aria-label="logo"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#818cf8"/></linearGradient></defs><circle cx="32" cy="32" r="29" fill="#080c1a" stroke="url(#g)" stroke-width="4"/><path d="M18 42 32 22 46 42Z" fill="none" stroke="url(#g)" stroke-width="3" stroke-linejoin="round"/><g fill="url(#g)"><circle cx="18" cy="42" r="4.2"/><circle cx="32" cy="22" r="4.2"/><circle cx="46" cy="42" r="4.2"/></g></svg><div><b class="n">Duo<span>Research</span></b><br><small>Grounded answers with citations</small></div><div class="sp"></div><button id="th">Light / Dark</button></header>
+<main><div class="box"><h3>Ask your documents</h3><div class="row"><input type="text" id="q" placeholder="Ask a question about your documents..." autofocus><button class="go" id="ask">Ask</button></div></div>
+<div id="out"></div>
+<div class="box"><h3>Your documents</h3><div id="docs"></div><p><label class="btn">Add PDF / TXT / MD<input type="file" id="file" accept=".pdf,.txt,.md" multiple hidden></label> <small id="hint">Answers come only from these documents; if the answer is not there, the app says so.</small></p></div></main><footer><div class="tick"><b>Crafted by Emmanuel Duodu</b><i>&#9670;</i>DuoResearch<i>&#9670;</i>Answers only from your documents<i>&#9670;</i>Open source (MIT)<i>&#9670;</i><b>&copy; 2026 Emmanuel Duodu</b></div></footer>
+<script>const $=i=>document.getElementById(i);$("th").onclick=()=>{const t=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=t;try{localStorage.setItem("duo-theme",t)}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+(function(){const cv=$("bg"),cx=cv.getContext("2d"),RM=matchMedia("(prefers-reduced-motion:reduce)").matches;let W,H,N=[],E=[],P=[],act=0;
+window.dbPulse=()=>{act=1};const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function build(){W=cv.width=innerWidth;H=cv.height=innerHeight;N=[];E=[];P=[];const cols=W<700?3:5,rows=W<700?4:5;
+ for(let i=0;i<cols;i++)for(let j=0;j<rows;j++)N.push({x:W*(.07+.86*i/(cols-1))+((i*7+j*3)%5-2)*9,y:H*(.12+.76*j/(rows-1))+((i*5+j*11)%7-3)*7,c:i,g:0,o:[]});
+ N.forEach(a=>N.forEach(b=>{if(b.c===a.c+1&&Math.abs(a.y-b.y)<H*.45){const e={a,b};E.push(e);a.o.push(e)}}))}
+function cyl(n,s,al,col){cx.strokeStyle=col;cx.globalAlpha=al;cx.lineWidth=1.3;cx.beginPath();cx.ellipse(n.x,n.y-s*.55,s,s*.32,0,0,7);cx.moveTo(n.x-s,n.y-s*.55);cx.lineTo(n.x-s,n.y+s*.55);cx.moveTo(n.x+s,n.y-s*.55);cx.lineTo(n.x+s,n.y+s*.55);
+ cx.moveTo(n.x+s,n.y+s*.55);cx.ellipse(n.x,n.y+s*.55,s,s*.32,0,0,Math.PI);cx.moveTo(n.x+s,n.y);cx.ellipse(n.x,n.y,s,s*.32,0,0,Math.PI);cx.stroke();cx.globalAlpha=1}
+function frame(){const A=css("--a"),B=css("--b");cx.clearRect(0,0,W,H);act*=.985;
+ if(Math.random()<.03+act*.5&&P.length<120){const f=N.filter(n=>n.c===0)[Math.random()*5|0]||N[0];if(f.o.length)P.push({e:f.o[Math.random()*f.o.length|0],t:0,s:.009+Math.random()*.01})}
+ cx.lineWidth=1;E.forEach(e=>{cx.strokeStyle=B;cx.globalAlpha=.08;cx.beginPath();cx.moveTo(e.a.x,e.a.y);cx.lineTo(e.b.x,e.b.y);cx.stroke()});cx.globalAlpha=1;
+ for(let i=P.length-1;i>=0;i--){const p=P[i];p.t+=p.s*(1+act*2);const x=p.e.a.x+(p.e.b.x-p.e.a.x)*p.t,y=p.e.a.y+(p.e.b.y-p.e.a.y)*p.t;
+  cx.fillStyle=A;cx.globalAlpha=.9;cx.fillRect(x-3,y-2,6,4);cx.globalAlpha=.35;cx.fillRect(x-9,y-1.5,5,3);cx.globalAlpha=1;
+  if(p.t>=1){p.e.b.g=1;if(p.e.b.o.length&&Math.random()<.8)P.push({e:p.e.b.o[Math.random()*p.e.b.o.length|0],t:0,s:p.s});P.splice(i,1)}}
+ N.forEach(n=>{n.g*=.93;cyl(n,9+n.g*3,.22+n.g*.7,n.g>.2?A:B)});requestAnimationFrame(frame)}
+addEventListener("resize",build);build();if(!RM)requestAnimationFrame(frame)})();
+
+async function docs(){const d=await (await fetch("/api/docs")).json();$("docs").innerHTML=d.map(x=>`<span class="chip">${esc(x.name)} (${x.chunks} passages)</span>`).join("")||"<small>No documents yet. Add annual reports, papers or notes to begin.</small>"}
+async function ask(){const q=$("q").value.trim();if(!q)return;dbPulse();$("out").innerHTML='<div class="box">Searching your documents...</div>';
+ const r=await (await fetch("/api/ask",{method:"POST",body:JSON.stringify({question:q})})).json();dbPulse();
+ $("out").innerHTML=`<div class="box"><h3>Answer <small>(${r.mode}${r.grounded?", evidence coverage "+r.coverage:""})</small></h3><p class="${r.grounded?"":"err"}">${esc(r.answer)}</p>${(r.sources||[]).map(s=>`<div class="src"><b>[${s.n}] ${esc(s.doc)} ${esc(s.page)}</b><br>${esc(s.text)}</div>`).join("")}</div>`}
+$("ask").onclick=ask;$("q").onkeydown=e=>{if(e.key==="Enter")ask()};
+$("file").onchange=async e=>{for(const f of e.target.files){$("hint").textContent="Reading "+f.name+"...";const b=new Uint8Array(await f.arrayBuffer());let s="";for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));
+ const r=await (await fetch("/api/upload",{method:"POST",body:JSON.stringify({name:f.name,data:btoa(s)})})).json();if(r.error)alert(r.error);dbPulse()}$("hint").textContent="Done.";docs()};
+docs();</script></body></html>
