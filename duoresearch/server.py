@@ -1,11 +1,24 @@
-import base64, json
+import base64, json, os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from .index import Index
 from .rag import answer
 
 UI = (Path(__file__).parent / "ui.html").read_text(encoding="utf-8")
-MAX = 60_000_000
+
+
+def _mb(name, default):
+    try:
+        v = int(os.environ.get(name, default)); return v if v > 0 else default
+    except ValueError:
+        return default
+
+
+MAX_FILE_MB = _mb("DUO_MAX_FILE_MB", 100)   # largest document the local app accepts; raise it with the DUO_MAX_FILE_MB environment variable
+
+
+def max_body():
+    return int(MAX_FILE_MB * 1024 * 1024 * 4 / 3) + 1_000_000   # uploads travel as base64, which is 4/3 larger
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -23,7 +36,14 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         n = int(self.headers.get("Content-Length", 0))
-        if n > MAX: return self._send(413, {"error": "file too large"})
+        if n > max_body():
+            left = min(n, 400_000_000)   # read and discard the upload so the browser receives the message instead of a broken connection
+            while left > 0:
+                got = len(self.rfile.read(min(1_000_000, left)))
+                if not got: break
+                left -= got
+            self.close_connection = True
+            return self._send(413, {"error": f"File too large. The limit is {MAX_FILE_MB} MB per document (set DUO_MAX_FILE_MB to change it)."})
         try: d = json.loads(self.rfile.read(n) or b"{}")
         except ValueError: return self._send(400, {"error": "bad json"})
         ix = self.server.index

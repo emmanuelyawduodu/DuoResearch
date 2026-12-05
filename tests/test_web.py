@@ -1,7 +1,7 @@
 import io, sys, unittest
 from pathlib import Path
 root = Path(__file__).parents[1]; sys.path.insert(0, str(root))
-from duoresearch.anim import answer_height, answer_html, hero_html
+from duoresearch.anim import answer_height, answer_html, footer_html, header_html, hero_html
 from duoresearch.web import MAX_DOCS, Session
 
 EX = root / "examples"
@@ -19,7 +19,7 @@ class T(unittest.TestCase):
     def test_rejects_bad_type_size_and_empty(self):
         s = Session()
         with self.assertRaises(ValueError): s.add_file("x.exe", b"MZ")
-        with self.assertRaises(ValueError): s.add_file("big.txt", b"a" * (26 * 1024 * 1024))
+        with self.assertRaises(ValueError): s.add_file("big.txt", b"a" * (51 * 1024 * 1024))
         with self.assertRaises(ValueError): s.add_file("empty.txt", b"   ")
         with self.assertRaises(ValueError): s.add_file("bad.pdf", b"not a pdf")
 
@@ -42,10 +42,22 @@ class T(unittest.TestCase):
         s = Session(); added, skipped = s.add_folder(EX); self.assertEqual(added, 6); self.assertEqual(skipped, [])
         self.assertTrue(s.ask("What is SODIS?")["grounded"])
 
-    def test_animation_html(self):
-        self.assertIn("Evidence check", hero_html()); self.assertNotIn("__DATA__", hero_html())
+
+class Anim(unittest.TestCase):
+    def test_hero_and_header(self):
+        self.assertIn("Evidence check", hero_html()); self.assertNotIn("@@", hero_html())
+        h = header_html(); self.assertIn("Answers from your documents. Cited. Honest. Built by Emmanuel Duodu", h); self.assertNotIn("@@", h)
+
+    def test_footer_lists_real_documents(self):
+        s = Session(); s.add_file("notes.txt", TXT)
+        f = footer_html(s.docs(), "1.1.0")
+        for t in ("References", "Crafted by Emmanuel Duodu", '"notes.txt"', "1.1.0"): self.assertIn(t, f)
+        self.assertNotIn("@@", f)
+
+    def test_embedded_data_is_script_safe(self):
         evil = {"answer": "</script><script>alert(1)</script> [1]", "grounded": True, "coverage": 1.0, "mode": "extractive"}
         h = answer_html(evil); self.assertNotIn("</script><script>alert(1)", h); self.assertEqual(h.count("</script>"), 1)
+        f = footer_html([{"name": "</script><b>x.txt", "chunks": 1}]); self.assertNotIn("</script><b>x", f)
         self.assertLess(answer_height({"answer": "short"}), answer_height({"answer": "x" * 400}))
 
 

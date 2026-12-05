@@ -26,13 +26,19 @@ footer{border-top:1px solid var(--line);padding:9px;background:var(--card);overf
 .meter{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin:4px 0 10px;max-width:320px}.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--b));transition:width 1s cubic-bezier(.2,.8,.2,1)}
 .rowin{animation:rowin .5s both}@keyframes rowin{from{opacity:0;transform:translateX(-10px)}}.shake{animation:shake .45s}@keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
 .how .q{font-size:15px;min-height:1.6em}.how .q b{color:var(--b)}.how .a{min-height:3em;margin-top:6px}
-@media(prefers-reduced-motion:reduce){.rowin,.shake{animation:none}.caret{display:none}.meter i{transition:none}}
+header{position:relative;overflow:hidden}header::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:28%;background:linear-gradient(90deg,transparent,var(--a),var(--b),transparent);animation:beam 4.6s linear infinite}@keyframes beam{from{transform:translateX(-100%)}to{transform:translateX(360%)}}
+.tg{font:12.5px/1.4 Consolas,"Courier New",monospace;color:var(--mut);min-height:1.4em;white-space:nowrap}.tg .scr{color:var(--b);opacity:.85}.tg .kw{color:var(--a);font-weight:700}.tg .sg{color:#f9a8d4}.tg.fin{background:linear-gradient(100deg,var(--mut) 15%,var(--a) 40%,var(--b) 60%,var(--mut) 85%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}@keyframes shine{to{background-position:-250% 0}}
+.ro{display:flex;align-items:center;gap:6px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#22c55e;border:1px solid #22c55e55;border-radius:99px;padding:4px 10px}.ro i{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px #22c55e;animation:cb 2s ease-in-out infinite}
+footer.ft{border-top:1px solid var(--line);background:var(--card);backdrop-filter:blur(10px);padding:12px 24px;white-space:normal;overflow:visible}
+.refs{max-width:1000px;margin:0 auto;font-size:12.5px;line-height:1.55;color:var(--mut);position:relative}.refs .hd{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--line);padding-bottom:5px;margin-bottom:6px}.refs .rt{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--tx);font-weight:700}.refs .by{margin-left:auto;color:var(--a);font-weight:700}
+.refs .en{display:flex;gap:8px;padding:2px 6px;border-radius:8px;opacity:0;transform:translateY(6px);transition:opacity .5s,transform .5s,background .3s}.refs .en.in{opacity:1;transform:none}.refs .en.hit{background:#5eead41a}.refs .n{color:var(--b);font-weight:700;min-width:2.2em}.refs .ck{color:#22c55e;margin-left:auto;font-weight:700;opacity:0;transition:opacity .4s}.refs .en.ok .ck{opacity:1}.refs b{color:var(--tx)}
+@media(prefers-reduced-motion:reduce){.rowin,.shake{animation:none}.caret{display:none}.meter i{transition:none}header::after{display:none}.refs .en{transition:none;opacity:1;transform:none}.refs .ck{opacity:1}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.tick{padding-left:0}footer{white-space:normal;text-align:center}}
 </style></head><body><canvas id="bg" aria-hidden="true"></canvas>
-<header><svg class="logo" viewBox="0 0 64 64" aria-label="logo"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#818cf8"/></linearGradient></defs><circle cx="32" cy="32" r="29" fill="#080c1a" stroke="url(#g)" stroke-width="4"/><path d="M18 42 32 22 46 42Z" fill="none" stroke="url(#g)" stroke-width="3" stroke-linejoin="round"/><g fill="url(#g)"><circle cx="18" cy="42" r="4.2"/><circle cx="32" cy="22" r="4.2"/><circle cx="46" cy="42" r="4.2"/></g></svg><div><b class="n">Duo<span>Research</span></b><br><small>Grounded answers with citations</small></div><div class="sp"></div><button id="th">Light / Dark</button></header>
+<header><svg class="logo" viewBox="0 0 64 64" aria-label="logo"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#818cf8"/></linearGradient></defs><circle cx="32" cy="32" r="29" fill="#080c1a" stroke="url(#g)" stroke-width="4"/><path d="M18 42 32 22 46 42Z" fill="none" stroke="url(#g)" stroke-width="3" stroke-linejoin="round"/><g fill="url(#g)"><circle cx="18" cy="42" r="4.2"/><circle cx="32" cy="22" r="4.2"/><circle cx="46" cy="42" r="4.2"/></g></svg><div class="brand"><b class="n">Duo<span>Research</span></b><div class="tg" id="tg" role="text" aria-label="Answers from your documents. Cited. Honest. Built by Emmanuel Duodu">Answers from your documents. Cited. Honest. Built by Emmanuel Duodu</div></div><div class="sp"></div><span class="ro" title="Answers are copied from your documents; if the evidence is missing the app refuses"><i></i>evidence only</span><button id="th">Light / Dark</button></header>
 <main><div class="box"><h3>Ask your documents</h3><div class="row"><input type="text" id="q" placeholder="Ask a question about your documents..." autofocus><button class="go" id="ask">Ask</button></div></div>
 <div id="out"><div class="box how" id="how"><h3>How a question becomes a cited answer</h3><div class="pipe" id="hp"></div><div class="q" id="hq"></div><div class="a" id="ha"></div></div></div>
-<div class="box"><h3>Your documents</h3><div id="docs"></div><p><label class="btn">Add PDF / TXT / MD<input type="file" id="file" accept=".pdf,.txt,.md" multiple hidden></label> <small id="hint">Answers come only from these documents; if the answer is not there, the app says so.</small></p></div></main><footer><div class="tick"><b>Crafted by Emmanuel Duodu</b><i>&#9670;</i>DuoResearch<i>&#9670;</i>Answers only from your documents<i>&#9670;</i>Open source (MIT)<i>&#9670;</i><b>&copy; 2027 Emmanuel Duodu</b></div></footer>
+<div class="box"><h3>Your documents</h3><div id="docs"></div><p><label class="btn">Add PDF / TXT / MD (up to 100 MB each)<input type="file" id="file" accept=".pdf,.txt,.md" multiple hidden></label> <small id="hint">Answers come only from these documents; if the answer is not there, the app says so.</small></p></div></main><footer class="ft"><div class="refs"><div class="hd"><span class="rt">References</span><small id="rc"></small><span class="by">Crafted by Emmanuel Duodu</span></div><div id="rl"></div></div><noscript>Crafted by Emmanuel Duodu. DuoResearch answers only from your documents. MIT licence.</noscript></footer>
 <script>const $=i=>document.getElementById(i);$("th").onclick=()=>{const t=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=t;try{localStorage.setItem("duo-theme",t)}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 (function(){const cv=$("bg"),cx=cv.getContext("2d"),RM=matchMedia("(prefers-reduced-motion:reduce)").matches;let W,H,N=[],E=[],P=[],act=0;
@@ -51,16 +57,36 @@ function frame(){const A=css("--a"),B=css("--b");cx.clearRect(0,0,W,H);act*=.985
  N.forEach(n=>{n.g*=.93;cyl(n,9+n.g*3,.22+n.g*.7,n.g>.2?A:B)});requestAnimationFrame(frame)}
 addEventListener("resize",build);build();if(!RM)requestAnimationFrame(frame)})();
 
-const RMQ=matchMedia("(prefers-reduced-motion:reduce)").matches,sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const RM=matchMedia("(prefers-reduced-motion:reduce)").matches,sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+const XRE=/("(?:[^"]|"")*")|(--[a-z-]+)|(\b(?:ask|cite|docs)\b)/gi;
+function xhl(s){let o="",l=0;s.replace(XRE,(m,a,b,c,off)=>{o+=esc(s.slice(l,off))+`<span class="${a?"sg":"kw"}">${esc(m)}</span>`;l=off+m.length;return m});return o+esc(s.slice(l))}
+const TAG="Answers from your documents. Cited. Honest. Built by Emmanuel Duodu",CMD='$ duoresearch ask "what do my documents say?" --docs ./documents --cite --no-guess',GL="[]0123456789#<>/_.-";
+async function runTag(el){if(!el)return;el.textContent=TAG;if(RM)return;
+ for(;;){el.classList.remove("fin");for(let i=0;i<=CMD.length;i++){el.innerHTML=xhl(CMD.slice(0,i))+'<i class="caret"></i>';await sleep(20)}await sleep(900);
+  for(let r=0;r<=TAG.length;r++){let rest="";for(let k=r;k<TAG.length;k++)rest+=TAG[k]===" "?" ":GL[Math.random()*GL.length|0];el.innerHTML=esc(TAG.slice(0,r))+'<span class="scr">'+esc(rest)+'</span>';await sleep(26)}
+  el.textContent=TAG;el.classList.add("fin");await sleep(15000)}}
+async function refsInit(getDocs,ver){const box=document.getElementById("rl"),cnt=document.getElementById("rc");if(!box)return;
+ let tok=0;async function build(){const my=++tok;let docs=[];try{docs=await getDocs()}catch(e){}
+  const E=[["Duodu, E. (2027). <b>DuoResearch</b>: grounded answers from your own documents. Version "+esc(ver)+". MIT licence."],["Method: BM25 retrieval over overlapping sentence passages. Answers are copied from sources with [n] citations."],["Guard: if the best passage matches under half of the question's key terms, the app refuses instead of guessing."]];
+  docs.slice(0,6).forEach(d=>E.push(["Your document: <b>"+esc(d.name)+"</b> ("+esc(d.chunks)+" passages)"]));
+  if(docs.length>6)E.push(["... and "+(docs.length-6)+" more documents"]);if(!docs.length)E.push(["No documents loaded yet. Add a PDF, TXT or MD file to cite it here."]);
+  cnt.textContent=E.length+" references";box.innerHTML=E.map((e,i)=>`<div class="en"><span class="n">[${i+1}]</span><span>${e[0]}</span><span class="ck">&#10003;</span></div>`).join("");
+  const rows=[...box.children];
+  if(RM){rows.forEach(r=>r.classList.add("in","ok"));return}
+  for(let i=0;i<rows.length;i++){if(my!==tok)return;rows[i].classList.add("in");await sleep(170)}
+  for(;;){for(let i=0;i<rows.length;i++){if(my!==tok)return;rows.forEach(r=>r.classList.remove("hit"));rows[i].classList.add("hit","ok");await sleep(650)}rows.forEach(r=>r.classList.remove("hit"));for(let t=0;t<60;t++){if(my!==tok)return;await sleep(100)}}}
+ window.refsReload=build;build()}
+
 const cite=s=>esc(s).replace(/\[(\d+)\]/g,'<span class="cite">[$1]</span>');
-async function typeText(el,txt,withCite,ms){if(RMQ){el.innerHTML=withCite?cite(txt):esc(txt);return}const step=Math.max(1,Math.ceil(txt.length/(ms||1000)*16));
+async function typeText(el,txt,withCite,ms){if(RM){el.innerHTML=withCite?cite(txt):esc(txt);return}const step=Math.max(1,Math.ceil(txt.length/(ms||1000)*16));
  for(let i=0;i<=txt.length;i+=step){const s=txt.slice(0,Math.min(i,txt.length));el.innerHTML=(withCite?cite(s):esc(s))+'<i class="caret"></i>';await sleep(16)}el.innerHTML=withCite?cite(txt):esc(txt)}
 const STEPS=["Question","Search documents","Rank passages","Evidence check","Write cited answer","Done"];
 function pipeInit(el){el.innerHTML=STEPS.map((s,i)=>(i?'<span class="arr">&#9656;</span>':"")+`<span class="st"><i></i>${s}</span>`).join("")}
 function pipeSet(el,n,badAt){[...el.querySelectorAll(".st")].forEach((s,i)=>{s.className="st"+(badAt===i?" bad":i<n?" done":i===n?" on":"")})}
 (function(){const hp=$("hp"),hq=$("hq"),ha=$("ha");if(!hp)return;pipeInit(hp);
  const EX=[["What temperature range do most vaccines need?","Most vaccines must be stored between 2 and 8 degrees Celsius in a refrigerator. [1]",true],["Who won the football world cup?","I could not find this in the loaded documents, so I won't guess.",false]];
- if(RMQ){hq.innerHTML="<b>You:</b> "+esc(EX[0][0]);ha.innerHTML=cite(EX[0][1]);pipeSet(hp,6);return}
+ if(RM){hq.innerHTML="<b>You:</b> "+esc(EX[0][0]);ha.innerHTML=cite(EX[0][1]);pipeSet(hp,6);return}
  (async()=>{for(let k=0;;k=(k+1)%EX.length){if(!document.body.contains(ha))return;const [q,a,ok]=EX[k];hq.innerHTML="";ha.innerHTML="";ha.className="a";pipeSet(hp,0);
   const s=document.createElement("span");hq.append(Object.assign(document.createElement("b"),{textContent:"You: "}),s);await typeText(s,q,false,700);
   for(let i=1;i<=3;i++){pipeSet(hp,i);await sleep(420)}
@@ -71,16 +97,16 @@ async function docs(){const d=await (await fetch("/api/docs")).json();$("docs").
 async function ask(){const q=$("q").value.trim();if(!q)return;dbPulse();
  $("out").innerHTML='<div class="box"><div class="pipe" id="ap"></div><div style="color:var(--mut)">'+esc(q)+'</div></div>';const ap=$("ap");pipeInit(ap);pipeSet(ap,0);
  let got=null;const req=fetch("/api/ask",{method:"POST",body:JSON.stringify({question:q})}).then(r=>r.json()).then(r=>{got=r;return r});
- for(let i=1;i<=2&&!got;i++){await sleep(RMQ?0:300);pipeSet(ap,i)}
- const r=await req;dbPulse();pipeSet(ap,3);await sleep(RMQ?0:350);
+ for(let i=1;i<=2&&!got;i++){await sleep(RM?0:300);pipeSet(ap,i)}
+ const r=await req;dbPulse();pipeSet(ap,3);await sleep(RM?0:350);
  const cov=Math.round((r.coverage||0)*100);
  $("out").innerHTML=`<div class="box"><div class="pipe" id="bp"></div><h3>Answer <small>(${esc(r.mode)}${r.grounded?", evidence coverage "+cov+"%":""})</small></h3><div class="meter" id="mt"><i></i></div><p id="an" class="${r.grounded?"":"err"}"></p><div id="sr"></div></div>`;
  const bp=$("bp");pipeInit(bp);
  if(!r.grounded){pipeSet(bp,3,3);$("an").className="err shake";await typeText($("an"),r.answer,false,800);dbPulse();return}
- pipeSet(bp,3);requestAnimationFrame(()=>{$("mt").firstChild.style.width=cov+"%"});await sleep(RMQ?0:500);
+ pipeSet(bp,3);requestAnimationFrame(()=>{$("mt").firstChild.style.width=cov+"%"});await sleep(RM?0:500);
  pipeSet(bp,4);await typeText($("an"),r.answer,true,1100);
  $("sr").innerHTML=(r.sources||[]).map((s,i)=>`<div class="src rowin" style="animation-delay:${i*180}ms"><b>[${s.n}] ${esc(s.doc)} ${esc(s.page)}</b><br>${esc(s.text)}</div>`).join("");pipeSet(bp,6);dbPulse()}
 $("ask").onclick=ask;$("q").onkeydown=e=>{if(e.key==="Enter")ask()};
 $("file").onchange=async e=>{for(const f of e.target.files){$("hint").textContent="Reading "+f.name+"...";const b=new Uint8Array(await f.arrayBuffer());let s="";for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));
- const r=await (await fetch("/api/upload",{method:"POST",body:JSON.stringify({name:f.name,data:btoa(s)})})).json();if(r.error)alert(r.error);dbPulse()}$("hint").textContent="Done.";docs()};
-docs();</script></body></html>
+ const r=await (await fetch("/api/upload",{method:"POST",body:JSON.stringify({name:f.name,data:btoa(s)})})).json();if(r.error)alert(r.error);dbPulse()}$("hint").textContent="Done.";docs();if(window.refsReload)refsReload()};
+docs();runTag($("tg"));refsInit(async()=>await (await fetch("/api/docs")).json(),"1.1.0");</script></body></html>
