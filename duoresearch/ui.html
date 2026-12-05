@@ -21,12 +21,18 @@ table{border-collapse:collapse;width:100%;font-size:13.5px}th,td{border-bottom:1
 .src{border-left:3px solid var(--b);padding:6px 12px;margin:8px 0;color:var(--mut);font-size:13.5px}.err{color:#f87171}
 footer{border-top:1px solid var(--line);padding:9px;background:var(--card);overflow:hidden;white-space:nowrap;color:var(--mut);font-size:12.5px}
 .tick{display:inline-block;padding-left:100%;animation:tick 34s linear infinite}footer:hover .tick{animation-play-state:paused}.tick b{color:var(--a)}.tick i{font-style:normal;margin:0 16px;color:var(--b)}@keyframes tick{to{transform:translateX(-100%)}}
+.pipe{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:2px 0 12px}.st{padding:5px 11px;border-radius:99px;border:1px solid var(--line);color:var(--mut);font-size:12px;transition:.3s;display:flex;gap:6px;align-items:center}.st i{width:7px;height:7px;border-radius:50%;background:var(--line);transition:.3s}.st.on{color:var(--a);border-color:var(--a);box-shadow:0 0 14px #5eead433}.st.on i{background:var(--a);animation:pulse2 .7s ease-in-out infinite}.st.done{color:#22c55e;border-color:#22c55e66}.st.done i{background:#22c55e}.st.bad{color:#f87171;border-color:#f8717166}.st.bad i{background:#f87171}.arr{color:var(--line);font-size:12px}@keyframes pulse2{50%{transform:scale(1.8)}}
+.cite{color:var(--b);font-weight:700}.caret{display:inline-block;width:2px;height:1.05em;background:var(--a);vertical-align:-2px;margin-left:1px;animation:cb 1s step-end infinite}@keyframes cb{50%{opacity:0}}
+.meter{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin:4px 0 10px;max-width:320px}.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--b));transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.rowin{animation:rowin .5s both}@keyframes rowin{from{opacity:0;transform:translateX(-10px)}}.shake{animation:shake .45s}@keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.how .q{font-size:15px;min-height:1.6em}.how .q b{color:var(--b)}.how .a{min-height:3em;margin-top:6px}
+@media(prefers-reduced-motion:reduce){.rowin,.shake{animation:none}.caret{display:none}.meter i{transition:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.tick{padding-left:0}footer{white-space:normal;text-align:center}}
 </style></head><body><canvas id="bg" aria-hidden="true"></canvas>
 <header><svg class="logo" viewBox="0 0 64 64" aria-label="logo"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#818cf8"/></linearGradient></defs><circle cx="32" cy="32" r="29" fill="#080c1a" stroke="url(#g)" stroke-width="4"/><path d="M18 42 32 22 46 42Z" fill="none" stroke="url(#g)" stroke-width="3" stroke-linejoin="round"/><g fill="url(#g)"><circle cx="18" cy="42" r="4.2"/><circle cx="32" cy="22" r="4.2"/><circle cx="46" cy="42" r="4.2"/></g></svg><div><b class="n">Duo<span>Research</span></b><br><small>Grounded answers with citations</small></div><div class="sp"></div><button id="th">Light / Dark</button></header>
 <main><div class="box"><h3>Ask your documents</h3><div class="row"><input type="text" id="q" placeholder="Ask a question about your documents..." autofocus><button class="go" id="ask">Ask</button></div></div>
-<div id="out"></div>
-<div class="box"><h3>Your documents</h3><div id="docs"></div><p><label class="btn">Add PDF / TXT / MD<input type="file" id="file" accept=".pdf,.txt,.md" multiple hidden></label> <small id="hint">Answers come only from these documents; if the answer is not there, the app says so.</small></p></div></main><footer><div class="tick"><b>Crafted by Emmanuel Duodu</b><i>&#9670;</i>DuoResearch<i>&#9670;</i>Answers only from your documents<i>&#9670;</i>Open source (MIT)<i>&#9670;</i><b>&copy; 2026 Emmanuel Duodu</b></div></footer>
+<div id="out"><div class="box how" id="how"><h3>How a question becomes a cited answer</h3><div class="pipe" id="hp"></div><div class="q" id="hq"></div><div class="a" id="ha"></div></div></div>
+<div class="box"><h3>Your documents</h3><div id="docs"></div><p><label class="btn">Add PDF / TXT / MD<input type="file" id="file" accept=".pdf,.txt,.md" multiple hidden></label> <small id="hint">Answers come only from these documents; if the answer is not there, the app says so.</small></p></div></main><footer><div class="tick"><b>Crafted by Emmanuel Duodu</b><i>&#9670;</i>DuoResearch<i>&#9670;</i>Answers only from your documents<i>&#9670;</i>Open source (MIT)<i>&#9670;</i><b>&copy; 2027 Emmanuel Duodu</b></div></footer>
 <script>const $=i=>document.getElementById(i);$("th").onclick=()=>{const t=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=t;try{localStorage.setItem("duo-theme",t)}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 (function(){const cv=$("bg"),cx=cv.getContext("2d"),RM=matchMedia("(prefers-reduced-motion:reduce)").matches;let W,H,N=[],E=[],P=[],act=0;
@@ -45,10 +51,35 @@ function frame(){const A=css("--a"),B=css("--b");cx.clearRect(0,0,W,H);act*=.985
  N.forEach(n=>{n.g*=.93;cyl(n,9+n.g*3,.22+n.g*.7,n.g>.2?A:B)});requestAnimationFrame(frame)}
 addEventListener("resize",build);build();if(!RM)requestAnimationFrame(frame)})();
 
+const RMQ=matchMedia("(prefers-reduced-motion:reduce)").matches,sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const cite=s=>esc(s).replace(/\[(\d+)\]/g,'<span class="cite">[$1]</span>');
+async function typeText(el,txt,withCite,ms){if(RMQ){el.innerHTML=withCite?cite(txt):esc(txt);return}const step=Math.max(1,Math.ceil(txt.length/(ms||1000)*16));
+ for(let i=0;i<=txt.length;i+=step){const s=txt.slice(0,Math.min(i,txt.length));el.innerHTML=(withCite?cite(s):esc(s))+'<i class="caret"></i>';await sleep(16)}el.innerHTML=withCite?cite(txt):esc(txt)}
+const STEPS=["Question","Search documents","Rank passages","Evidence check","Write cited answer","Done"];
+function pipeInit(el){el.innerHTML=STEPS.map((s,i)=>(i?'<span class="arr">&#9656;</span>':"")+`<span class="st"><i></i>${s}</span>`).join("")}
+function pipeSet(el,n,badAt){[...el.querySelectorAll(".st")].forEach((s,i)=>{s.className="st"+(badAt===i?" bad":i<n?" done":i===n?" on":"")})}
+(function(){const hp=$("hp"),hq=$("hq"),ha=$("ha");if(!hp)return;pipeInit(hp);
+ const EX=[["What temperature range do most vaccines need?","Most vaccines must be stored between 2 and 8 degrees Celsius in a refrigerator. [1]",true],["Who won the football world cup?","I could not find this in the loaded documents, so I won't guess.",false]];
+ if(RMQ){hq.innerHTML="<b>You:</b> "+esc(EX[0][0]);ha.innerHTML=cite(EX[0][1]);pipeSet(hp,6);return}
+ (async()=>{for(let k=0;;k=(k+1)%EX.length){if(!document.body.contains(ha))return;const [q,a,ok]=EX[k];hq.innerHTML="";ha.innerHTML="";ha.className="a";pipeSet(hp,0);
+  const s=document.createElement("span");hq.append(Object.assign(document.createElement("b"),{textContent:"You: "}),s);await typeText(s,q,false,700);
+  for(let i=1;i<=3;i++){pipeSet(hp,i);await sleep(420)}
+  if(ok){pipeSet(hp,4);await typeText(ha,a,true,1100);pipeSet(hp,6)}else{pipeSet(hp,3,3);ha.className="a err shake";await typeText(ha,a,false,900)}
+  await sleep(2600)}})()})();
+
 async function docs(){const d=await (await fetch("/api/docs")).json();$("docs").innerHTML=d.map(x=>`<span class="chip">${esc(x.name)} (${x.chunks} passages)</span>`).join("")||"<small>No documents yet. Add annual reports, papers or notes to begin.</small>"}
-async function ask(){const q=$("q").value.trim();if(!q)return;dbPulse();$("out").innerHTML='<div class="box">Searching your documents...</div>';
- const r=await (await fetch("/api/ask",{method:"POST",body:JSON.stringify({question:q})})).json();dbPulse();
- $("out").innerHTML=`<div class="box"><h3>Answer <small>(${r.mode}${r.grounded?", evidence coverage "+r.coverage:""})</small></h3><p class="${r.grounded?"":"err"}">${esc(r.answer)}</p>${(r.sources||[]).map(s=>`<div class="src"><b>[${s.n}] ${esc(s.doc)} ${esc(s.page)}</b><br>${esc(s.text)}</div>`).join("")}</div>`}
+async function ask(){const q=$("q").value.trim();if(!q)return;dbPulse();
+ $("out").innerHTML='<div class="box"><div class="pipe" id="ap"></div><div style="color:var(--mut)">'+esc(q)+'</div></div>';const ap=$("ap");pipeInit(ap);pipeSet(ap,0);
+ let got=null;const req=fetch("/api/ask",{method:"POST",body:JSON.stringify({question:q})}).then(r=>r.json()).then(r=>{got=r;return r});
+ for(let i=1;i<=2&&!got;i++){await sleep(RMQ?0:300);pipeSet(ap,i)}
+ const r=await req;dbPulse();pipeSet(ap,3);await sleep(RMQ?0:350);
+ const cov=Math.round((r.coverage||0)*100);
+ $("out").innerHTML=`<div class="box"><div class="pipe" id="bp"></div><h3>Answer <small>(${esc(r.mode)}${r.grounded?", evidence coverage "+cov+"%":""})</small></h3><div class="meter" id="mt"><i></i></div><p id="an" class="${r.grounded?"":"err"}"></p><div id="sr"></div></div>`;
+ const bp=$("bp");pipeInit(bp);
+ if(!r.grounded){pipeSet(bp,3,3);$("an").className="err shake";await typeText($("an"),r.answer,false,800);dbPulse();return}
+ pipeSet(bp,3);requestAnimationFrame(()=>{$("mt").firstChild.style.width=cov+"%"});await sleep(RMQ?0:500);
+ pipeSet(bp,4);await typeText($("an"),r.answer,true,1100);
+ $("sr").innerHTML=(r.sources||[]).map((s,i)=>`<div class="src rowin" style="animation-delay:${i*180}ms"><b>[${s.n}] ${esc(s.doc)} ${esc(s.page)}</b><br>${esc(s.text)}</div>`).join("");pipeSet(bp,6);dbPulse()}
 $("ask").onclick=ask;$("q").onkeydown=e=>{if(e.key==="Enter")ask()};
 $("file").onchange=async e=>{for(const f of e.target.files){$("hint").textContent="Reading "+f.name+"...";const b=new Uint8Array(await f.arrayBuffer());let s="";for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));
  const r=await (await fetch("/api/upload",{method:"POST",body:JSON.stringify({name:f.name,data:btoa(s)})})).json();if(r.error)alert(r.error);dbPulse()}$("hint").textContent="Done.";docs()};
